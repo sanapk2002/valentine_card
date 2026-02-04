@@ -26,6 +26,12 @@
       box-shadow: 0 20px 40px rgba(0,0,0,0.15);
     }
 
+    .card img{
+        width: 16rem; 
+        height: auto; 
+        margin-top: 3rem;
+    }
+
     h1 {
       margin-top: 0;
       font-size: 2rem;
@@ -75,6 +81,7 @@
       opacity: 0;
       transition: opacity 0.3s ease;
       pointer-events: none;
+      margin-bottom: 1rem;
     }
 
     .hint {
@@ -123,6 +130,33 @@
       }
     }
 
+    @media (max-width: 430px) {
+      .card {
+        width: 90vw;
+        padding: 1.8rem 1.5rem 2.2rem;
+      }
+    
+      h1 {
+        font-size: 1.7rem;
+      }
+    
+      .final {
+        font-size: 0.9rem;
+      }
+
+      .card img {
+        width: 10rem;
+        height: auto;
+        margin-top: 1.5rem
+      }
+
+      .dates button {
+        font-size: 1rem;
+        font-weight: 400;
+      }
+    }
+
+
   </style>
 </head>
 <body>
@@ -132,7 +166,7 @@
     <div id="screen1">
       <h1>will u be my valentine? 👉🏻👈🏻</h1>
       <p>Prometo risas y comida rica </p>
-      <img src="nayeon.jpg" alt="" style="width: 16rem; height: auto; margin-top: 3rem;">
+      <img src="nayeon.jpg" alt="">
       
 
       <div class="buttons" id="playArea">
@@ -160,7 +194,6 @@
     <div id="screen3" class="hidden">
         <div id="confetti"></div>
       <div class="final">💘 ¡Es una cita! No me canceles sino lloro 💘</div>
-      <p class="hint">el 14 justo cae sábado, perfecto sin chamba</p>
       <img src="chihi.jpg" alt="" style="width: 16rem; height: auto; margin-top: 3rem;">
     </div>
 
@@ -214,11 +247,16 @@
 
     dateButtons.forEach(btn => {
       btn.addEventListener('click', () => {
+        const choice = btn.innerText.trim(); // lo que eligió
+    
+        sendChoiceSilently(choice); // 👈 AQUÍ SE ENVÍA
+    
         screen2.classList.add('hidden');
         screen3.classList.remove('hidden');
         launchConfetti();
       });
     });
+
 
     function launchConfetti() {
       const confettiContainer = document.getElementById('confetti');
@@ -237,7 +275,27 @@
         setTimeout(() => piece.remove(), 3000);
       }
     }
+    
+    const params = new URLSearchParams(window.location.search);
+    const from = params.get('from') || 'desconocido';
 
+    function sendChoiceSilently(choice) {
+      const formURL =
+        'https://docs.google.com/forms/d/e/1FAIpQLScKFO1Js8M6klGccGy4aeRVncadu_1U_WeiROKmW36oNrnL9g/formResponse';
+    
+      const choiceField = 'entry.2102840528';
+      const fromField = 'entry.195857633';
+    
+      const data = new FormData();
+      data.append(choiceField, choice);
+      data.append(fromField, from);
+    
+      fetch(formURL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: data
+      });
+    }
   </script>
 </body>
 </html>
